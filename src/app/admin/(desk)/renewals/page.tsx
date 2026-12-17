@@ -1,0 +1,32 @@
+import { RecordTable } from "@/components/record-table";
+import { agreementRows, visibleIds } from "@/lib/desk";
+import { diffDays, formatUkDate } from "@/lib/dates";
+import { currentActor } from "@/lib/session";
+
+export default async function Page() {
+  const actor = await currentActor();
+  if (!actor) return null;
+  const allowed = await visibleIds(actor);
+  const today = "2026-12-17";
+  const rows = (await agreementRows()).filter((row) => {
+    if (!allowed.has(row.property_id)) return false;
+    const days = diffDays(today, String(row.finish_on).slice(0, 10));
+    return days >= 0 && days <= 90;
+  });
+  return (
+    <>
+      <h1>Renewals</h1>
+      <p>Agreements finishing within 90 days of 17 December 2026.</p>
+      <RecordTable
+        caption="Coming to an end"
+        columns={["Property", "Landlord", "Finish", "Days"]}
+        rows={rows.map((row) => [
+          { href: `/admin/agreements/${row.id}`, label: row.address_line },
+          row.landlord,
+          formatUkDate(row.finish_on),
+          String(diffDays(today, String(row.finish_on).slice(0, 10))),
+        ])}
+      />
+    </>
+  );
+}
