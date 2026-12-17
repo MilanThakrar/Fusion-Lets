@@ -7,15 +7,18 @@ export function Hero({
   lede,
   actions,
   photo = "terrace",
+  variant,
 }: {
   eyebrow: string;
   title: string;
   lede: string;
   actions?: ReactNode;
   photo?: "terrace" | "living" | "keys" | "block" | null;
+  variant?: "home" | "alt";
 }) {
+  const kind = variant ?? (photo === null ? "alt" : "");
   return (
-    <section className="hero">
+    <section className={kind ? `hero ${kind}` : "hero"}>
       <div className={photo ? "wrap split" : "wrap"}>
         <div>
           <p className="eyebrow">{eyebrow}</p>

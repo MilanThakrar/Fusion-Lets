@@ -31,7 +31,7 @@ export function SiteHeader() {
               </Link>
             ))}
           </nav>
-          <Link className="btn" href="/get-a-rent-offer">
+          <Link className="btn topcta" href="/get-a-rent-offer">
             Get a rent offer
           </Link>
           <button className="menu" type="button" aria-expanded={open} aria-controls="mobile-nav" onClick={() => setOpen((value) => !value)}>

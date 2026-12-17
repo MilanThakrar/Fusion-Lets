@@ -5,6 +5,7 @@ export default function HomePage() {
   return (
     <main id="main">
       <Hero
+        variant="home"
         eyebrow="Guaranteed rent across London"
         title="Your rent, paid. Your property, managed."
         lede="Fusion Lets becomes your tenant. We pay you directly each month and look after your property from check-in to handback."

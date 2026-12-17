@@ -55,7 +55,7 @@ export function PortalShell({
           </button>
         </form>
       </aside>
-      <main className="desk" id="main">
+      <main id="main">
         <div className="toolbar">
           <span>
             {section} / {title}
@@ -65,8 +65,10 @@ export function PortalShell({
             {name}
           </span>
         </div>
-        <p className="muted">Fictional records · {new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/London", day: "2-digit", month: "long", year: "numeric" }).format(new Date())}</p>
-        {children}
+        <div className="desk">
+          <p className="muted">Fictional records · {new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/London", day: "2-digit", month: "long", year: "numeric" }).format(new Date())}</p>
+          {children}
+        </div>
       </main>
     </div>
   );
