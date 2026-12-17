@@ -49,6 +49,18 @@ export function homeFor(actor: Actor): string {
   return "/";
 }
 
+const mfaPaths = {
+  staff: "/admin?mfa=1",
+  landlord: "/landlord/login?mfa=1",
+  occupier: "/occupier/login?mfa=1",
+} as const;
+
+/** Only the three sign-in forms may choose where the verification step continues. */
+export function mfaPath(portal: string): string | null {
+  if (portal === "staff" || portal === "landlord" || portal === "occupier") return mfaPaths[portal];
+  return null;
+}
+
 export function canReadProperty(
   actor: Actor,
   property: { id: string; ownerPartyIds: string[] },

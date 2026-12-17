@@ -3,6 +3,7 @@
 import { randomUUID } from "node:crypto";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
+import { mfaPath } from "@/lib/authz";
 import { getDb } from "@/lib/db";
 import { currentActor } from "@/lib/session";
 import { closeRepair, destinationFor, login, reportRepair, requestPasswordReset, saveEnquiry, verifyMfa } from "@/lib/store";
@@ -39,15 +40,17 @@ export async function submitEnquiry(_prev: FormState, formData: FormData): Promi
 }
 
 export async function signIn(_prev: FormState, formData: FormData): Promise<FormState> {
-  const db = await getDb();
   const portal = String(formData.get("portal") ?? "landlord");
+  const next = mfaPath(portal);
+  if (!next) return { ok: false, message: "Those details were not recognised." };
+  const db = await getDb();
   const result = await login(db, String(formData.get("email") ?? ""), String(formData.get("password") ?? ""));
   if (!result.ok) return { ok: false, message: result.error };
   if (result.mfaRequired) {
     if (!result.challengeId) return { ok: false, message: "Sign in again to get a new verification code." };
     const jar = await cookies();
     jar.set("fusion_mfa", result.challengeId, { ...sessionCookieOptions(), maxAge: 300 });
-    redirect(portal === "staff" ? "/admin?mfa=1" : `/${portal}/login?mfa=1`);
+    redirect(next);
   }
   if (!result.token || !result.accountId) return { ok: false, message: "Those details were not recognised." };
   const jar = await cookies();

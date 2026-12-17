@@ -5,6 +5,7 @@ import path from "node:path";
 import test from "node:test";
 import { PGlite } from "@electric-sql/pglite";
 import { runBillingMonth } from "../src/lib/billing-run";
+import { mfaPath } from "../src/lib/authz";
 import { illustrativeIncome } from "../src/lib/income";
 import { id } from "../src/lib/ids";
 import { migrate } from "../src/lib/migrate";
@@ -26,6 +27,7 @@ import {
   forceGrantInsert,
   invite,
   issueInvoice,
+  listOccupiers,
   login,
   logout,
   proposeAdjustment,
@@ -482,4 +484,37 @@ test("December 2026 billing fixture and the billing safeguards", async () => {
   const approved = await approveAdjustment(db, id.helen, proposed.id);
   assert.equal(approved.ok, true);
   if (approved.ok) assert.equal(approved.invoiceUnchanged, true);
+});
+
+test("verification continues only to a known portal", () => {
+  assert.equal(mfaPath("staff"), "/admin?mfa=1");
+  assert.equal(mfaPath("landlord"), "/landlord/login?mfa=1");
+  assert.equal(mfaPath("occupier"), "/occupier/login?mfa=1");
+  assert.equal(mfaPath("//evil.example"), null);
+  assert.equal(mfaPath("/evil.example"), null);
+  assert.equal(mfaPath("landlord/../../admin"), null);
+});
+
+test("a property manager sees occupiers only for assigned homes", async () => {
+  const db = await fresh();
+  const maya = (await listOccupiers(db, id.maya)).map((row) => row.display_name).sort();
+  const theo = (await listOccupiers(db, id.theo)).map((row) => row.display_name).sort();
+  const avery = (await listOccupiers(db, id.avery)).map((row) => row.display_name).sort();
+  assert.deepEqual(maya, ["Casey Lee", "Jordan Ellis", "Sam Former"]);
+  assert.deepEqual(theo, ["Alex Hill"]);
+  assert.deepEqual(avery, ["Alex Hill", "Casey Lee", "Jordan Ellis", "Sam Former"]);
+  const billing = await listOccupiers(db, id.owen);
+  assert.deepEqual(billing, []);
+});
+
+test("repeated sign-in failures stop before the password is accepted", async () => {
+  const db = await fresh();
+  for (let attempt = 0; attempt < 8; attempt += 1) {
+    const denied = await login(db, "amira.shah@fusionlets.example", "wrong-password");
+    assert.equal(denied.ok, false);
+  }
+  const locked = await login(db, "amira.shah@fusionlets.example", password);
+  assert.equal(locked.ok, false);
+  const other = await login(db, "daniel.reed@fusionlets.example", password);
+  assert.equal(other.ok, true);
 });
