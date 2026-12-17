@@ -1,6 +1,7 @@
 import { randomBytes, randomUUID, createHash } from "node:crypto";
 import { mkdirSync, readFileSync, unlinkSync, writeFileSync } from "node:fs";
 import path from "node:path";
+import { objectDirectory } from "./objects";
 import type { Db, Sql } from "./sql";
 import {
   canApproveFinance,
@@ -23,7 +24,7 @@ import { totpMatches } from "./totp";
 import { buildWorkQueue, queueCounts, type QueueSource } from "./work";
 
 function objectDir(): string {
-  return path.join(process.env.FUSION_DATA_DIR ?? path.join(process.cwd(), ".data"), "objects");
+  return objectDirectory();
 }
 
 function pgCode(error: unknown): string {
@@ -345,7 +346,7 @@ export async function saveUpload(
   const documentId = randomUUID();
   const key = `${documentId}-v1`;
   mkdirSync(objectDir(), { recursive: true });
-  const full = path.join(objectDir(), key);
+  const full = path.join(/* turbopackIgnore: true */ objectDir(), key);
   try {
     await db.transaction(async (tx) => {
       await tx.query(
@@ -526,7 +527,7 @@ export async function reportRepair(
   if (storageKey && input.bytes) {
     try {
       mkdirSync(objectDir(), { recursive: true });
-      writeFileSync(path.join(objectDir(), storageKey), input.bytes);
+      writeFileSync(path.join(/* turbopackIgnore: true */ objectDir(), storageKey), input.bytes);
     } catch {
       await db.query(`DELETE FROM document_grants WHERE document_id = $1`, [documentId]);
       await db.query(`DELETE FROM document_versions WHERE document_id = $1`, [documentId]);
@@ -961,7 +962,7 @@ export async function convertEnquiry(db: Db, actorId: string, enquiryId: string,
 }
 
 export async function readObject(key: string): Promise<Buffer> {
-  return readFileSync(path.join(objectDir(), key));
+  return readFileSync(path.join(/* turbopackIgnore: true */ objectDir(), key));
 }
 
 export { pgCode };

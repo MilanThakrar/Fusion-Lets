@@ -1,29 +1,24 @@
-import { mkdirSync, writeFileSync } from "node:fs";
+import { writeFileSync } from "node:fs";
 import path from "node:path";
-import type { Db } from "./sql";
+import { objectDirectory } from "./objects";
 import { hashPassword } from "./passwords";
+import type { Db } from "./sql";
 
 const PDF = Buffer.from("%PDF-1.4\n1 0 obj<<>>endobj\ntrailer<<>>\n%%EOF\n");
 const OBJECT_KEYS = ["owner-cedar", "gas-cedar", "council-cedar", "resident-cedar", "former-cedar"];
 
-function objectDir(): string {
-  return path.join(process.env.FUSION_DATA_DIR ?? path.join(process.cwd(), ".data"), "objects");
-}
-
 /** Rewrite the small fictional PDFs. Hosted disk does not keep files across restarts. */
 export function ensureSeedFiles(): void {
-  const dir = objectDir();
-  mkdirSync(dir, { recursive: true });
-  for (const key of OBJECT_KEYS) writeFileSync(path.join(dir, key), PDF);
+  const dir = objectDirectory();
+  for (const key of OBJECT_KEYS) writeFileSync(path.join(/* turbopackIgnore: true */ dir, key), PDF);
 }
 
 /**
  * Apply sign-in secrets from the environment. Nothing here is a password.
- * Accounts stay unable to sign in until FUSION_ACCOUNT_PASSWORD is set.
- * Staff verification stays unset until FUSION_MFA_SECRET is set.
+ * Accounts whose hash is still pending-env stay unable to sign in until FUSION_ACCOUNT_PASSWORD is set.
+ * Staff accounts whose authenticator secret is still null stay unverified until FUSION_MFA_SECRET is set.
  */
-export async function seed(db: Db): Promise<void> {
-  ensureSeedFiles();
+export async function applyAccountSecrets(db: Db): Promise<void> {
   const password = process.env.FUSION_ACCOUNT_PASSWORD?.trim() ?? "";
   const mfa = process.env.FUSION_MFA_SECRET?.trim() ?? "";
   if (password) {
@@ -36,4 +31,13 @@ export async function seed(db: Db): Promise<void> {
       [mfa],
     );
   }
+}
+
+export async function seed(db: Db): Promise<void> {
+  try {
+    ensureSeedFiles();
+  } catch {
+    // A read-only folder must not block sign-in. The next start retries the files.
+  }
+  await applyAccountSecrets(db);
 }

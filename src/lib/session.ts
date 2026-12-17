@@ -9,6 +9,7 @@ export const SESSION_COOKIE = "fusion_session";
 export async function currentActor(): Promise<Actor | null> {
   const jar = await cookies();
   const token = jar.get(SESSION_COOKIE)?.value;
+  if (!token) return null;
   const db = await getDb();
   const accountId = await readSession(db, token);
   if (!accountId) return null;

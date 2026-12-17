@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { mkdtempSync } from "node:fs";
+import { chmodSync, mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import test from "node:test";
@@ -10,7 +10,7 @@ import { id } from "../src/lib/ids";
 import { migrate } from "../src/lib/migrate";
 import { referralSchemesAreDistinct } from "../src/lib/referrals";
 import { totp } from "../src/lib/totp";
-import { seed } from "../src/lib/seed";
+import { ensureSeedFiles, seed } from "../src/lib/seed";
 import {
   acceptCertificate,
   accessRecord,
@@ -180,6 +180,46 @@ test("staff sign-in uses a second factor and logout revokes the session", async 
   const denied = await accessRecord(db, null, "property", id.cedar);
   assert.equal(denied.ok, false);
   if (!denied.ok) assert.equal(denied.status, 401);
+});
+
+test("process start applies secrets once to pending passwords and empty staff authenticators", async () => {
+  const db = await fresh();
+  const avery = await db.query<{ password_hash: string; mfa_secret: string | null }>(
+    `SELECT password_hash, mfa_secret FROM accounts WHERE email = 'avery.cole@fusionlets.example'`,
+  );
+  assert.notEqual(avery.rows[0].password_hash, "pending-env");
+  assert.ok(avery.rows[0].mfa_secret);
+  const landlord = await db.query<{ mfa_secret: string | null }>(
+    `SELECT mfa_secret FROM accounts WHERE email = 'amira.shah@fusionlets.example'`,
+  );
+  assert.equal(landlord.rows[0].mfa_secret, null);
+  const firstHash = avery.rows[0].password_hash;
+  const firstSecret = avery.rows[0].mfa_secret;
+  process.env.FUSION_ACCOUNT_PASSWORD = randomBytes(18).toString("base64url");
+  process.env.FUSION_MFA_SECRET = randomBase32();
+  await seed(db);
+  const again = await db.query<{ password_hash: string; mfa_secret: string | null }>(
+    `SELECT password_hash, mfa_secret FROM accounts WHERE email = 'avery.cole@fusionlets.example'`,
+  );
+  assert.equal(again.rows[0].password_hash, firstHash);
+  assert.equal(again.rows[0].mfa_secret, firstSecret);
+  const signedIn = await login(db, "avery.cole@fusionlets.example", password);
+  assert.equal(signedIn.ok, true);
+  if (signedIn.ok) assert.equal(signedIn.mfaRequired, true);
+});
+
+test("seed files still write when the preferred folder is not writable", () => {
+  const locked = mkdtempSync(path.join(tmpdir(), "fusion-locked-"));
+  chmodSync(locked, 0o555);
+  const previous = process.env.FUSION_DATA_DIR;
+  process.env.FUSION_DATA_DIR = locked;
+  try {
+    ensureSeedFiles();
+  } finally {
+    if (previous === undefined) delete process.env.FUSION_DATA_DIR;
+    else process.env.FUSION_DATA_DIR = previous;
+    chmodSync(locked, 0o755);
+  }
 });
 
 test("each role can open its own record and not another person's", async () => {
