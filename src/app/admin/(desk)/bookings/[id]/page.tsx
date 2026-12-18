@@ -1,4 +1,6 @@
 import { notFound } from "next/navigation";
+import { Denied } from "@/components/states";
+import { visibleIds } from "@/lib/desk";
 import { getDb } from "@/lib/db";
 import { exposureNights, formatUkDate } from "@/lib/dates";
 import { formatPence } from "@/lib/money";
@@ -8,6 +10,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
   const actor = await currentActor();
   const { id } = await params;
   if (!actor) return null;
+  const allowed = await visibleIds(actor);
   const seePeople = actor.grants.some((grant) => !grant.revoked && (grant.role === "administrator" || grant.role === "property_manager"));
   const rows = await getDb().then((db) =>
     db.query<{
@@ -35,6 +38,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
   );
   const booking = rows.rows[0];
   if (!booking) notFound();
+  if (!allowed.has(booking.property_id)) return <Denied />;
   const nights = booking.finish_on ? exposureNights(String(booking.departs_on), String(booking.finish_on)) : 0;
   return (
     <>
