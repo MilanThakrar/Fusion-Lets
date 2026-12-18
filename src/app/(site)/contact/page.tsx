@@ -9,7 +9,7 @@ export default function Page() {
   return (
     <main id="main">
       <Hero
-        eyebrow="Luton and Heathrow"
+        eyebrow="Luton and London"
         title="Talk to the right team."
         lede="Call us about a new property, an existing agreement or support with your home."
         photo={null}
@@ -17,15 +17,22 @@ export default function Page() {
       <Cards
         title="Contact details"
         items={[
-          { title: "New properties", copy: "020 3879 4293", href: "tel:02038794293", label: "Call sales" },
+          { title: "Sales", copy: "020 3879 4293", href: "tel:02038794293", label: "Call sales" },
           { title: "Property management", copy: "01582 433 769", href: "tel:01582433769", label: "Call management" },
           { title: "General enquiries", copy: "info@fusionlets.co.uk", href: "mailto:info@fusionlets.co.uk", label: "Email Fusion Lets" },
+        ]}
+      />
+      <Cards
+        title="Offices"
+        items={[
+          { title: "Luton office", copy: "B8, 110 Butterfield, Great Marlings, Luton, LU2 8DL" },
+          { title: "London office", copy: "450 Bath Rd, Longford, Heathrow, West Drayton UB7 0EB" },
         ]}
       />
       <section className="section">
         <div className="wrap">
           <h2>Send an enquiry</h2>
-          <p>Our teams work from Luton, LU2 8DL and Heathrow, UB7 0EB.</p>
+          <p>Choose the team, and we will come back to you.</p>
           <EnquiryForm
             requestId={randomUUID()}
             source="contact"
