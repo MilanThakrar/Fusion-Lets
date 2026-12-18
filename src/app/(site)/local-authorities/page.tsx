@@ -13,7 +13,7 @@ export default function Page() {
         title="A home that fits the household."
         lede="We source and manage self-contained temporary accommodation across London and surrounding areas, including larger homes and level-access properties."
         photo="block"
-        actions={<a className="btn" href="mailto:info@fusionlets.co.uk">Contact Laura</a>}
+        actions={<a className="btn" href="mailto:Laura@fusionlets.co.uk">Email Laura Zaluska</a>}
       />
       <Cards
         title="From enquiry to move-out"
@@ -26,7 +26,12 @@ export default function Page() {
       <section className="section">
         <div className="wrap">
           <h2>Speak to Laura Zaluska</h2>
-          <p>Head of Local Authority Partnerships. Please use a general housing brief here. Keep names, medical information and case files in your agreed secure channel.</p>
+          <p>
+            Laura Zaluska is Head of Local Authority Partnerships. She has more than eight years in statutory homelessness services with Hertfordshire and London authorities, and she is the named contact for housing teams and for probation teams asking about prison-leave accommodation, including the Community Accommodation Service.
+          </p>
+          <p>
+            Email <a href="mailto:Laura@fusionlets.co.uk">Laura@fusionlets.co.uk</a>, or send a general housing brief below. Keep names, medical information and case files in your agreed secure channel. This form is stored for the partnerships team. It does not send an email by itself.
+          </p>
           <EnquiryForm
             requestId={randomUUID()}
             source="council"

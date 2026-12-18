@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { Brand } from "@/components/brand";
+import { Photo } from "@/components/photo";
 import { LoginForm } from "@/components/login-form";
 import { ResetForm } from "@/components/reset-form";
 import { getDb } from "@/lib/db";
@@ -25,7 +26,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ m
         {params.mfa === "1" ? null : <ResetForm />}
         <p>Authorised staff only. Resets stay in the staging inbox.</p>
       </div>
-      <div className="photo block" role="img" aria-label="Apartment building" />
+      <Photo name="block" />
     </main>
   );
 }

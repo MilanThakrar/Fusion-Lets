@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { LoginForm } from "@/components/login-form";
+import { Photo } from "@/components/photo";
 import { Brand } from "@/components/brand";
 import { absoluteUrl } from "@/lib/site";
 import { destinationFor } from "@/lib/store";
@@ -26,7 +27,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ m
           <Link href="/">Back to Fusion Lets</Link>
         </p>
       </div>
-      <div className="photo living" role="img" aria-label="Bright living room" />
+      <Photo name="living" />
     </main>
   );
 }

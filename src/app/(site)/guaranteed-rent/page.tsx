@@ -9,9 +9,9 @@ export default function Page() {
   return (
     <main id="main">
       <Hero
-        eyebrow="For landlords"
-        title="One tenant. One agreed rent."
-        lede="You lease your property to Fusion Lets for an agreed term of up to five years. We pay your rent and manage the home, including between placements."
+        eyebrow="For property owners"
+        title="One tenant. A term you choose."
+        lede="You let the property to Fusion Lets for one to seven years. Seven years is a choice, not the only term. We pay the agreed rent, including between placements, and we manage the home for the person living there."
         photo="living"
         actions={
           <>

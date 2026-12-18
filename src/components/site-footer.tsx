@@ -5,6 +5,7 @@ const columns = [
   {
     title: "Property owners",
     links: [
+      ["/how-we-work", "How we work"],
       ["/guaranteed-rent", "Guaranteed rent"],
       ["/property-management", "Property management & condition"],
       ["/property-requirements", "Property requirements"],
@@ -62,7 +63,7 @@ export function SiteFooter() {
         </div>
         <div className="footline">
           <span>Fusion Lets Limited</span>
-          <span>Design preview · Illustrative photography</span>
+          <span>Photographs: Little Green Street by No Swan So Fine (CC BY-SA 4.0); Haringey houses by Acabashi (CC BY-SA 4.0); room by benjgibbs (CC BY 2.0); sitting room by Rabia Tirmazi (CC BY-SA 3.0).</span>
         </div>
       </div>
     </footer>

@@ -1,6 +1,7 @@
 /** Public website routes. Staff, landlord and occupier apps are intentionally absent. */
 export const publicRoutes = [
   { path: "/", title: "Home", nav: false },
+  { path: "/how-we-work", title: "How we work", nav: "How we work" },
   { path: "/guaranteed-rent", title: "Guaranteed rent", nav: "Guaranteed rent" },
   { path: "/property-management", title: "Property management & condition", nav: false },
   { path: "/property-requirements", title: "Property requirements", nav: false },

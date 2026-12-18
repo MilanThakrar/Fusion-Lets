@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { Photo, type PhotoName } from "@/components/photo";
 
 export function Hero({
   eyebrow,
@@ -13,7 +14,7 @@ export function Hero({
   title: string;
   lede: string;
   actions?: ReactNode;
-  photo?: "terrace" | "living" | "keys" | "block" | null;
+  photo?: PhotoName | null;
   variant?: "home" | "alt";
 }) {
   const kind = variant ?? (photo === null ? "alt" : "");
@@ -26,7 +27,7 @@ export function Hero({
           <p>{lede}</p>
           {actions ? <div className="actions">{actions}</div> : null}
         </div>
-        {photo ? <div className={`photo ${photo}`} role="img" aria-label="Illustrative property photograph" /> : null}
+        {photo ? <Photo name={photo} /> : null}
       </div>
     </section>
   );
@@ -124,11 +125,12 @@ export const questions: [string, string][] = [
   ["What if I want to sell?", "Talk to us about your plans. Check the notice periods and break clauses in your signed agreement before committing to a sale date."],
   ["Who looks after repairs?", "We coordinate day-to-day issues arising from occupation. The owner retains responsibility for the structure and habitability. Your agreement details who pays for each type of work."],
   ["What happens at handback?", "We compare the property with the original inventory, allowing for fair wear and tear. We agree access, outstanding actions and the return of keys with you."],
+  ["How long is the agreement?", "You choose a company let of one to seven years. Seven years is one option, not the only one. The written offer sets the term, the start date and the notice periods."],
 ];
 
 export const process: [string, string][] = [
-  ["Tell us about the property", "Share its postcode, size and availability. We’ll arrange a viewing if it could be a match."],
-  ["Review your offer", "We set out the rent, term, start date, notice periods and any work required."],
-  ["Hand over the keys", "We record the condition and take over day-to-day management. Rent starts on the agreed date."],
-  ["Plan the next step", "We discuss renewal or handback with you and check the home against the original inventory."],
+  ["Tell us about the home", "Share the postcode, size and when it is free. Tell us if it would suit a family, a step-free household, or someone who needs to move quickly."],
+  ["Agree who it is for", "We explain how the home will be used before you sign: a council placement, a private tenancy, a decant, or another stay we have agreed with you."],
+  ["View and prepare", "We inspect the property, list any work, and agree the safety records needed before anyone moves in."],
+  ["Choose the term", "A company let can run for one to seven years. You choose the length. We pay the agreed rent from the start date, including a gap between placements during that term."],
 ];

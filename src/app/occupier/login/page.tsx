@@ -3,6 +3,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Brand } from "@/components/brand";
 import { LoginForm } from "@/components/login-form";
+import { Photo } from "@/components/photo";
 import { getDb } from "@/lib/db";
 import { currentActor } from "@/lib/session";
 import { absoluteUrl } from "@/lib/site";
@@ -26,7 +27,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ m
           <Link href="/resident-support">Resident support</Link> · <Link href="/">Back to Fusion Lets</Link>
         </p>
       </div>
-      <div className="photo keys" role="img" aria-label="Property keys" />
+      <Photo name="keys" />
     </main>
   );
 }
