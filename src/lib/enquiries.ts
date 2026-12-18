@@ -3,6 +3,7 @@ const SOURCES = {
   acquisition: "acquisitions",
   "agent-referral": "agent-partnerships",
   council: "council-partnerships",
+  insurance: "insurance-placements",
   contact: "contact",
   careers: "people",
   complaint: "customer-care",
@@ -62,10 +63,10 @@ export function parseEnquiry(input: EnquiryInput): { ok: true; value: ParsedEnqu
   const message = clean(input.message, LIMITS.text);
   const postcode = clean(input.postcode, LIMITS.postcode).toUpperCase();
   if (!name || !email || !email.includes("@")) return { ok: false, error: "Enter your name and email address." };
-  if (source === "council" && CASE_DETAIL.test(`${message} ${name}`)) {
+  if ((source === "council" || source === "insurance") && CASE_DETAIL.test(`${message} ${name}`)) {
     return {
       ok: false,
-      error: "Council enquiries must stay clear of private household case details. Use your secure channel for those.",
+      error: "Keep private household case details in your own secure channel.",
     };
   }
   const teamLabels: Record<string, (typeof CONTACT_TEAMS)[number]> = {
@@ -88,8 +89,8 @@ export function parseEnquiry(input: EnquiryInput): { ok: true; value: ParsedEnqu
   if (postcode) payload.postcode = postcode;
   if (input.extra) {
     for (const [key, value] of Object.entries(input.extra)) {
-      if (source === "council" && /household|medical|case|dob|nhs/i.test(key)) {
-        return { ok: false, error: "Council enquiries cannot include private household case details." };
+      if ((source === "council" || source === "insurance") && /household|medical|case|dob|nhs/i.test(key)) {
+        return { ok: false, error: "Keep private household case details in your own secure channel." };
       }
       payload[key.slice(0, 40)] = clean(value, LIMITS.text);
     }

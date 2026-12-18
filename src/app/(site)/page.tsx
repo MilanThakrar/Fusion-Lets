@@ -1,15 +1,6 @@
 import Link from "next/link";
-import { Band, Cards, Hero, Stats, Steps, process } from "@/components/marketing";
-import { Photo } from "@/components/photo";
+import { Band, Cards, Hero, Stats, Steps, WhyLandlords, process } from "@/components/marketing";
 import { Boroughs, QualityMarks } from "@/components/trust";
-
-const benefits = [
-  "A term you choose, from one to seven years",
-  "Fusion Lets is the tenant and pays the agreed rent",
-  "An inventory at the start, and inspections while someone is living there",
-  "Day-to-day management, with the owner still responsible for the structure",
-  "A gap between placements does not stop the rent during the agreed term",
-];
 
 export default function HomePage() {
   return (
@@ -18,7 +9,7 @@ export default function HomePage() {
         variant="home"
         eyebrow="Homes across London"
         title="A home for someone. A reliable let for you."
-        lede="Fusion Lets houses people who need a place to live now, and pays the property owner an agreed rent. The term is a choice, from one year to seven."
+        lede="Fusion Lets houses people who need a place to live now, and pays you a fixed rent every month, occupied or not. The term is a choice, from one year to seven."
         photo="terrace"
         actions={
           <>
@@ -31,7 +22,7 @@ export default function HomePage() {
           </>
         }
       />
-      <Stats items={[["500+", "Properties rented"], ["1–7 years", "Choice of company let"], ["27", "Local authority partners"]]} />
+      <Stats items={[["500+", "Properties rented"], ["1–7 years", "Guaranteed rent term"], ["27", "Local authority partners"]]} />
       <Cards
         title="Who the homes are for"
         items={[
@@ -40,24 +31,7 @@ export default function HomePage() {
           { title: "People leaving prison", copy: "Accommodation for prison leavers, including the Ministry of Justice Community Accommodation Service.", href: "/how-we-work#cas", label: "Community Accommodation Service" },
         ]}
       />
-      <section className="section">
-        <div className="wrap split">
-          <Photo name="living" />
-          <div>
-            <h2>What a let with Fusion covers</h2>
-            <ul className="checklist">
-              {benefits.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-            <p>
-              <Link href="/property-requirements">Homes we need, from one to four bedrooms</Link>
-              {" · "}
-              <Link href="/sell">Talk to us about a sale</Link>
-            </p>
-          </div>
-        </div>
-      </section>
+      <WhyLandlords />
       <Steps title="From a first call to someone moving in" items={process} />
       <section className="section">
         <div className="wrap">

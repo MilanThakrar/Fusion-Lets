@@ -9,7 +9,6 @@ const columns = [
       ["/guaranteed-rent", "Guaranteed rent"],
       ["/property-management", "Property management & condition"],
       ["/property-requirements", "Property requirements"],
-      ["/areas", "Areas we cover"],
       ["/sell", "Sell your property"],
       ["/get-a-rent-offer", "Request a rent offer"],
     ],
@@ -17,9 +16,9 @@ const columns = [
   {
     title: "Work with us",
     links: [
-      ["/letting-agents", "For letting agents"],
+      ["/letting-agents", "For agents and deal sourcers"],
       ["/local-authorities", "For local authorities"],
-      ["/about", "About Fusion Lets"],
+      ["/about", "Meet the team"],
       ["/case-studies", "Case studies & reviews"],
       ["/careers", "Careers & contractors"],
       ["/contact", "Contact Fusion Lets"],
@@ -43,7 +42,7 @@ export function SiteFooter() {
       <div className="wrap">
         <div className="footgrid">
           <div>
-            <Brand />
+            <Brand tone="on-dark" />
             <p>London, Luton and Heathrow</p>
             <p>
               <a href="tel:02038794293">020 3879 4293</a>

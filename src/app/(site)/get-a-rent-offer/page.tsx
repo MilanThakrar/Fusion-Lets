@@ -11,7 +11,7 @@ export default function Page() {
       <Hero
         eyebrow="Property enquiry"
         title="Get a rent offer."
-        lede="Send us the essentials. We’ll assess demand, discuss a viewing and explain the terms of any offer."
+        lede="Send us the essentials. We’ll assess the home and set out a guaranteed rent: a fixed sum every month, with no agent fees and no void deduction."
         photo={null}
       />
       <section className="section">

@@ -12,12 +12,7 @@ export default function Page() {
         title="Could your property be a match?"
         lede="We’re looking for self-contained homes in and around London. Tell us when yours will be available, even if it’s still occupied."
         photo="block"
-        actions={
-          <>
-            <Link className="btn" href="/get-a-rent-offer">Get a rent offer</Link>
-            <Link className="btn ghost" href="/areas">Check your area</Link>
-          </>
-        }
+        actions={<Link className="btn" href="/get-a-rent-offer">Get a rent offer</Link>}
       />
       <Cards
         title="Homes we’re interested in"

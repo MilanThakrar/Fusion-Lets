@@ -5,7 +5,7 @@ import { Band, Faq, Hero, questions } from "@/components/marketing";
 export const metadata: Metadata = { title: "Property management & condition" };
 
 const rows = [
-  ["Day-to-day repairs", "Receive reports and coordinate work", "Review costs allocated to you"],
+  ["Day-to-day repairs", "Our in-house team covers repairs and upkeep", "You are told what was done"],
   ["Structural problems", "Report and arrange access", "Arrange necessary structural work"],
   ["Inspections", "Record condition and follow up", "Review any actions for the owner"],
   ["Handback", "Compare with the original inventory", "Review the condition and collect keys"],
@@ -17,7 +17,7 @@ export default function Page() {
       <Hero
         eyebrow="Property management"
         title="How we care for your property."
-        lede="An inventory records the starting condition. Regular inspections and repair records show what happens throughout the let."
+        lede="Our in-house team covers repairs and upkeep, and helps you keep your certificates up to date. An inventory records the starting condition."
         photo="keys"
         actions={
           <>

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Band, Faq, Hero, Steps, process, questions } from "@/components/marketing";
+import { Band, Faq, Hero, Steps, WhyLandlords, process, questions } from "@/components/marketing";
 import { QualityMarks } from "@/components/trust";
 
 export const metadata: Metadata = { title: "How we work" };
@@ -27,6 +27,7 @@ export default function Page() {
         </div>
       </section>
       <Steps title="The journey" items={process} />
+      <WhyLandlords />
       <section className="section" id="temporary-accommodation">
         <div className="wrap">
           <h2>Temporary accommodation</h2>
@@ -64,10 +65,10 @@ export default function Page() {
         <div className="wrap">
           <h2>Guaranteed rent, for a term you choose</h2>
           <p>
-            Owners can agree a company let of one, two, three, four, five, six or seven years. Seven years is a choice, not the default. During the term in the agreement, Fusion pays the rent on the dates set out, including when there is a gap between one placement and the next. Notice periods and any break are in that same agreement.
+            The offer is guaranteed rent. Fusion pays a fixed sum every month, occupied or not, with no commission, set-up or renewal cost and no void deduction. Our in-house team covers repairs and upkeep, helps keep certificates up to date, and handles the tenancy, including any court action. The term can be one to seven years. Seven years is a choice, not the default. Notice periods and any break are in the written agreement.
           </p>
           <p>
-            <Link href="/guaranteed-rent">Compare a company let with a private let</Link>
+            <Link href="/guaranteed-rent">See what you keep each year</Link>
           </p>
         </div>
       </section>
@@ -97,7 +98,7 @@ export default function Page() {
             Laura Zaluska, Head of Local Authority Partnerships, is the person housing teams and probation teams speak to. She has more than eight years in statutory homelessness services with Hertfordshire and London authorities. Email <a href="mailto:Laura@fusionlets.co.uk">Laura@fusionlets.co.uk</a>.
           </p>
           <p>
-            Sophie and Lauren look after the property once someone is living there. Sophie leads property management with Lauren, who is a senior property manager with experience in estate agency, housing associations, houses in multiple occupation and private renting. They handle the inventory, inspections and day-to-day repairs. Landlords who have reviewed Fusion Lets name them as the people who kept them informed.
+            Lauren, Head of Property Management, leads the team that looks after the homes from move-in to hand-back. The full team is on the Meet the team page.
           </p>
           <p>
             <Link href="/local-authorities">Council enquiries</Link>

@@ -39,7 +39,7 @@ export default function Page() {
         <div className="wrap band-inner">
           <div>
             <h2>Still weighing up your options?</h2>
-            <p>See what a company let could offer.</p>
+            <p>See what guaranteed rent pays you, occupied or not.</p>
           </div>
           <Link className="btn" href="/guaranteed-rent">Explore guaranteed rent</Link>
         </div>

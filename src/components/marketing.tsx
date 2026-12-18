@@ -119,18 +119,60 @@ export function Faq({ title, items }: { title: string; items: [string, string][]
 }
 
 export const questions: [string, string][] = [
-  ["Who pays the rent?", "Fusion Lets becomes your contractual tenant. We pay the agreed rent directly to you on the dates in your company let agreement."],
-  ["Who will live in my property?", "We work with local authorities to provide temporary homes for households. We agree the permitted use and occupancy with you before signing."],
-  ["What if the property is empty?", "Your agreement sets out when payments start and end. During the agreed guarantee period, a gap between placements does not interrupt your rent."],
+  ["Who pays the rent?", "Fusion Lets is your tenant. You receive a fixed sum every month, occupied or not, paid in full and on time. There is no commission, set-up fee or renewal cost."],
+  ["Who will live in my property?", "We house people who need a home, including council placements. We agree the permitted use with you before signing, and we handle the tenancy."],
+  ["What if the property is empty?", "There is no void deduction. You are paid the same fixed rent when the property is empty."],
   ["What if I want to sell?", "Talk to us about your plans. Check the notice periods and break clauses in your signed agreement before committing to a sale date."],
-  ["Who looks after repairs?", "We coordinate day-to-day issues arising from occupation. The owner retains responsibility for the structure and habitability. Your agreement details who pays for each type of work."],
+  ["Who looks after repairs?", "Our in-house team covers repairs and upkeep, and helps you keep gas, electrical and other certificates up to date. We also handle court action if a tenancy has to end."],
   ["What happens at handback?", "We compare the property with the original inventory, allowing for fair wear and tear. We agree access, outstanding actions and the return of keys with you."],
-  ["How long is the agreement?", "You choose a company let of one to seven years. Seven years is one option, not the only one. The written offer sets the term, the start date and the notice periods."],
+  ["How long is the agreement?", "You choose guaranteed rent for one to seven years. Seven years is one option, not the only one. The written offer sets the term, the start date and the notice periods."],
 ];
 
 export const process: [string, string][] = [
   ["Tell us about the home", "Share the postcode, size and when it is free. Tell us if it would suit a family, a step-free household, or someone who needs to move quickly."],
   ["Agree who it is for", "We explain how the home will be used before you sign: a council placement, a private tenancy, a decant, or another stay we have agreed with you."],
   ["View and prepare", "We inspect the property, list any work, and agree the safety records needed before anyone moves in."],
-  ["Choose the term", "A company let can run for one to seven years. You choose the length. We pay the agreed rent from the start date, including a gap between placements during that term."],
+  ["Choose the term", "Guaranteed rent can run for one to seven years. You choose the length. The rent is a fixed sum every month, with no void deduction and no agent fees."],
 ];
+
+export const landlordBenefits: { title: string; copy: string; lead?: boolean }[] = [
+  { title: "Guaranteed rent", copy: "A fixed sum every month, occupied or not.", lead: true },
+  { title: "Zero void periods", copy: "You’re paid even when the property is empty." },
+  { title: "£0 agent fees", copy: "No commission, set-up or renewal costs." },
+  { title: "Maintenance handled", copy: "Our in-house team covers repairs and upkeep." },
+  { title: "No late or missed rent", copy: "Paid in full and on time. Never chase again." },
+  { title: "Renters’ Rights Act shield", copy: "The new tenancy rules and their risks stay off your plate." },
+  { title: "No court risk", copy: "We handle the tenants and our own evictions." },
+  { title: "We help you stay compliant", copy: "Our in-house team helps you keep your certificates up to date." },
+];
+
+function Tick() {
+  return (
+    <span className="tick" aria-hidden="true">
+      <svg viewBox="0 0 16 16" width="16" height="16">
+        <path d="M3 8.2 6.2 11.5 13 4.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    </span>
+  );
+}
+
+export function WhyLandlords() {
+  return (
+    <section className="section">
+      <div className="wrap">
+        <p className="eyebrow">Guaranteed income, zero hassle</p>
+        <h2>Why landlords choose Fusion Lets</h2>
+        <p>We take on the risk and the workload. You keep a fixed monthly income and complete peace of mind.</p>
+        <div className="why">
+          {landlordBenefits.map((item) => (
+            <article key={item.title} className={item.lead ? "lead" : undefined}>
+              <Tick />
+              <h3>{item.title}</h3>
+              <p>{item.copy}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}

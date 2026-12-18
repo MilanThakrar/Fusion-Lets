@@ -37,7 +37,7 @@ export default function Page() {
           <h2>Property spotlight</h2>
           <p>Illustrative example · Three-bedroom house in Harrow</p>
           <p>
-            A landlord wants to avoid a gap between lets. The team checks availability, inspects the home and sets out any work needed before rent starts. The landlord can then compare the written offer with the expected return from a private let.
+            A landlord wants a fixed income with no void. The team checks availability, inspects the home and sets out any work needed before rent starts. The landlord can then compare the written offer with what a high-street agent would leave them.
           </p>
           <Link href="/guaranteed-rent">Compare annual income</Link>
         </div>

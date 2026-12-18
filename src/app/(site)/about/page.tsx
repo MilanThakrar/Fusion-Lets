@@ -2,30 +2,31 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Cards, Hero, Stats } from "@/components/marketing";
 
-export const metadata: Metadata = { title: "About Fusion Lets" };
+export const metadata: Metadata = { title: "Meet the team" };
 
-const people = [
+const people: { name: string; role: string; copy?: string }[] = [
+  { name: "Sam Wilson", role: "Director" },
+  { name: "Shahram Jocarr", role: "Finance Director" },
+  { name: "Nichola Brooke-Hughes", role: "Operations Manager" },
+  {
+    name: "Lauren",
+    role: "Head of Property Management",
+    copy: "Keeping every home safe, compliant and in great shape. Lauren leads the team that looks after our whole portfolio, from move-in to hand-back. She makes sure repairs are done fast, inspections happen on time and every property meets the latest safety and legal standards. For our landlords, that means peace of mind and a home returned in the condition it was let.",
+  },
   {
     name: "Laura Zaluska",
     role: "Head of Local Authority Partnerships",
-    copy: "Laura is the person housing teams and probation teams speak to. She has more than eight years in statutory homelessness services with Hertfordshire and London authorities.",
-    href: "mailto:Laura@fusionlets.co.uk",
-    label: "Laura@fusionlets.co.uk",
+    copy: "Connecting councils with quality homes, fast. Laura works hand in hand with council housing teams across London and the South East. She helps local authorities secure good-quality, well-managed accommodation for the households they need to place, and makes Fusion Lets a partner councils can rely on.",
   },
+  { name: "Elise Lovatt", role: "Property Manager" },
+  { name: "Ronald Davis", role: "Sales Manager" },
+  { name: "Dominic Reece", role: "Marketing Manager" },
   {
-    name: "Sophie",
-    role: "Property management",
-    copy: "Sophie leads property management with Lauren. She is a named contact for landlords on the condition of the home and the day-to-day let.",
-    href: "/property-management",
-    label: "How the home is managed",
+    name: "Hamina Vadgama",
+    role: "HR Manager",
+    copy: "Looking after the people who look after our landlords. Hamina makes sure Fusion Lets is a great place to work. From hiring and onboarding to training and wellbeing, she builds the team behind our service and helps every colleague do their best as we grow.",
   },
-  {
-    name: "Lauren",
-    role: "Senior property manager",
-    copy: "Lauren works with Sophie on inspections, repairs and handovers. Her experience covers estate agency, housing associations, houses in multiple occupation and private renting.",
-    href: "/property-management",
-    label: "Repairs and handback",
-  },
+  { name: "Aleksandra Ochman", role: "Assistant Accountant" },
 ];
 
 export default function Page() {
@@ -47,8 +48,7 @@ export default function Page() {
               <article key={person.name}>
                 <h3>{person.name}</h3>
                 <p className="role">{person.role}</p>
-                <p>{person.copy}</p>
-                <Link href={person.href}>{person.label}</Link>
+                {person.copy ? <p>{person.copy}</p> : null}
               </article>
             ))}
           </div>

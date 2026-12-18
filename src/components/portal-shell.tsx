@@ -35,7 +35,7 @@ export function PortalShell({
   return (
     <div className="workspace">
       <aside className={open ? "open" : undefined}>
-        <Brand href={home} />
+        <Brand href={home} tone="on-dark" />
         <button className="menu" type="button" aria-expanded={open} onClick={() => setOpen((value) => !value)}>
           Menu
         </button>

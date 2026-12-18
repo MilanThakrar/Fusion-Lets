@@ -68,6 +68,13 @@ async function fresh() {
   return db;
 }
 
+test("worked keep example matches the published figures", async () => {
+  const { agentKeep, fusionKeep, keepDifference } = await import("../src/lib/keep-example");
+  assert.equal(agentKeep(), 17297);
+  assert.equal(fusionKeep(), 19800);
+  assert.equal(keepDifference(), 2503);
+});
+
 test("private income example rounds to £20,154", () => {
   const result = illustrativeIncome({
     monthlyRent: 2000,
@@ -152,6 +159,18 @@ test("a database error does not report success and stores nothing", async () => 
   if (!result.ok) assert.match(result.error, /could not save/i);
   const after = await db.query<{ count: string }>(`SELECT count(*)::text AS count FROM enquiries`);
   assert.equal(after.rows[0].count, before.rows[0].count);
+});
+
+test("insurance referrals reject household case details", async () => {
+  const db = await fresh();
+  const result = await saveEnquiry(db, {
+    requestId: "dddddddd-dddd-4ddd-8ddd-dddddddddddd",
+    source: "insurance",
+    name: "Claims handler",
+    email: "handler@insurer.example",
+    message: "Household name and medical details for case ref 12",
+  });
+  assert.equal(result.ok, false);
 });
 
 test("council enquiries reject household case details", async () => {

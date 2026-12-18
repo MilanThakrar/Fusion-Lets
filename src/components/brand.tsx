@@ -1,14 +1,11 @@
 import Link from "next/link";
 
-/** Replace public/brand/mark.svg to swap the symbol without editing pages. */
-export function Brand({ href = "/" }: { href?: string }) {
+/** `on-dark` is the white wordmark for dark green backgrounds. */
+export function Brand({ href = "/", tone = "on-light" }: { href?: string; tone?: "on-light" | "on-dark" }) {
+  const src = tone === "on-dark" ? "/brand/wordmark-dark.png" : "/brand/wordmark-light.png";
   return (
     <Link className="brand" href={href}>
-      {/* The mark is a replaceable asset. */}
-      <i aria-hidden="true">F</i>
-      <span>
-        Fusion <span>Lets</span>
-      </span>
+      <img src={src} alt="Fusion Lets" />
     </Link>
   );
 }
