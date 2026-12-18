@@ -5,9 +5,21 @@ import { Cards, Hero, Stats } from "@/components/marketing";
 export const metadata: Metadata = { title: "Meet the team" };
 
 const people: { name: string; role: string; copy?: string }[] = [
-  { name: "Sam Wilson", role: "Director" },
-  { name: "Shahram Jocarr", role: "Finance Director" },
-  { name: "Nichola Brooke-Hughes", role: "Operations Manager" },
+  {
+    name: "Sam Wilson",
+    role: "Director",
+    copy: "Sam sets the direction and keeps the whole business pointed at one thing: a decent home, and a landlord who is paid properly. His job title is the short one. The to-do list is not.",
+  },
+  {
+    name: "Shahram Jocarr",
+    role: "Finance Director",
+    copy: "Shahram looks after the money, from the rent that goes out each month to the figures that have to add up. A number does not leave the building until it has had a word with him.",
+  },
+  {
+    name: "Nichola Brooke-Hughes",
+    role: "Operations Manager",
+    copy: "Nichola keeps the day moving, so a viewing, a move-in and a repair do not all try to happen in the same hallway. If it needs doing today, it has usually already met her.",
+  },
   {
     name: "Lauren",
     role: "Head of Property Management",
@@ -18,15 +30,31 @@ const people: { name: string; role: string; copy?: string }[] = [
     role: "Head of Local Authority Partnerships",
     copy: "Connecting councils with quality homes, fast. Laura works hand in hand with council housing teams across London and the South East. She helps local authorities secure good-quality, well-managed accommodation for the households they need to place, and makes Fusion Lets a partner councils can rely on.",
   },
-  { name: "Elise Lovatt", role: "Property Manager" },
-  { name: "Ronald Davis", role: "Sales Manager" },
-  { name: "Dominic Reece", role: "Marketing Manager" },
+  {
+    name: "Elise Lovatt",
+    role: "Property Manager",
+    copy: "Elise looks after the homes once someone is living there, from the first set of keys to the next inspection. She is the person who knows which door sticks, and who to call before it becomes a story.",
+  },
+  {
+    name: "Ronald Davis",
+    role: "Sales Manager",
+    copy: "Ronald talks to landlords about a new let, and he can discuss a postcode the way other people discuss the weather. If you have a property to offer, he is the one who picks up.",
+  },
+  {
+    name: "Dominic Reece",
+    role: "Marketing Manager",
+    copy: "Dominic tells the Fusion Lets story, and he minds that it sounds like the company people actually meet. He has strong views about a sentence that tries to do too much.",
+  },
   {
     name: "Hamina Vadgama",
     role: "HR Manager",
     copy: "Looking after the people who look after our landlords. Hamina makes sure Fusion Lets is a great place to work. From hiring and onboarding to training and wellbeing, she builds the team behind our service and helps every colleague do their best as we grow.",
   },
-  { name: "Aleksandra Ochman", role: "Assistant Accountant" },
+  {
+    name: "Aleksandra Ochman",
+    role: "Assistant Accountant",
+    copy: "Aleksandra keeps the books in order alongside Shahram, including the pennies that try to wander off. She is quietly good at making a month-end look calmer than it felt.",
+  },
 ];
 
 export default function Page() {
