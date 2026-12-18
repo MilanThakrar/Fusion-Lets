@@ -71,6 +71,16 @@ export default function Page() {
       <section className="section">
         <div className="wrap">
           <h2>Meet the team</h2>
+          <div className="team-photos">
+            <figure>
+              <img src="/photos/team.jpg" alt="The Fusion Lets team" />
+              <figcaption>The Fusion Lets team.</figcaption>
+            </figure>
+            <figure>
+              <img src="/photos/croydon-mayor.jpg" alt="Meeting the Mayor of Croydon" />
+              <figcaption>Meeting the Mayor of Croydon.</figcaption>
+            </figure>
+          </div>
           <div className="team">
             {people.map((person) => (
               <article key={person.name}>
