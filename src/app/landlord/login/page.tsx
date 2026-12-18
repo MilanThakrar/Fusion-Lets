@@ -3,6 +3,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { LoginForm } from "@/components/login-form";
 import { Brand } from "@/components/brand";
+import { absoluteUrl } from "@/lib/site";
 import { destinationFor } from "@/lib/store";
 import { currentActor } from "@/lib/session";
 import { getDb } from "@/lib/db";
@@ -11,7 +12,7 @@ export const metadata: Metadata = { title: "Landlord sign in", robots: { index: 
 
 export default async function Page({ searchParams }: { searchParams: Promise<{ mfa?: string }> }) {
   const actor = await currentActor();
-  if (actor) redirect(await destinationFor(await getDb(), actor.accountId));
+  if (actor) redirect(absoluteUrl(await destinationFor(await getDb(), actor.accountId)));
   const params = await searchParams;
   return (
     <main className="login" id="main">

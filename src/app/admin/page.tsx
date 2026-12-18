@@ -5,13 +5,14 @@ import { LoginForm } from "@/components/login-form";
 import { ResetForm } from "@/components/reset-form";
 import { getDb } from "@/lib/db";
 import { currentActor } from "@/lib/session";
+import { absoluteUrl } from "@/lib/site";
 import { destinationFor } from "@/lib/store";
 
 export const metadata: Metadata = { title: "Staff sign in", robots: { index: false, follow: false } };
 
 export default async function Page({ searchParams }: { searchParams: Promise<{ mfa?: string }> }) {
   const actor = await currentActor();
-  if (actor) redirect(await destinationFor(await getDb(), actor.accountId));
+  if (actor) redirect(absoluteUrl(await destinationFor(await getDb(), actor.accountId)));
   const params = await searchParams;
   return (
     <main className="login" id="main">

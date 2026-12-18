@@ -111,7 +111,35 @@ export async function saveEnquiry(db: Db, input: EnquiryInput) {
   }
 }
 
+const LOGIN_ATTEMPT_LIMIT = 8;
+const MFA_ATTEMPT_LIMIT = 5;
+
+function attemptKey(value: string): string {
+  return createHash("sha256").update(value.trim().toLowerCase()).digest("hex");
+}
+
+async function attemptCount(db: Db, action: string, key: string): Promise<number> {
+  const rows = await db.query<{ count: string }>(
+    `SELECT count(*)::text AS count FROM audit_events
+     WHERE action = $1 AND correlation_key = $2 AND at > now() - interval '15 minutes'`,
+    [action, key],
+  );
+  return Number(rows.rows[0]?.count ?? 0);
+}
+
+async function recordAttempt(db: Db, action: string, key: string): Promise<void> {
+  await db.query(
+    `INSERT INTO audit_events (action, object_type, summary, correlation_key)
+     VALUES ($1, 'session', 'Sign-in was not accepted.', $2)`,
+    [action, key],
+  );
+}
+
 export async function login(db: Db, email: string, password: string) {
+  const key = attemptKey(email);
+  if ((await attemptCount(db, "auth.login_failed", key)) >= LOGIN_ATTEMPT_LIMIT) {
+    return { ok: false as const, error: "Those details were not recognised." };
+  }
   const rows = await db.query<{
     id: string;
     password_hash: string;
@@ -120,6 +148,7 @@ export async function login(db: Db, email: string, password: string) {
   }>(`SELECT id, password_hash, mfa_enabled, status FROM accounts WHERE lower(email) = lower($1)`, [email]);
   const account = rows.rows[0];
   if (!account || account.status !== "active" || !(await verifyPassword(password, account.password_hash))) {
+    await recordAttempt(db, "auth.login_failed", key);
     return { ok: false as const, error: "Those details were not recognised." };
   }
   if (account.mfa_enabled) {
@@ -135,6 +164,13 @@ export async function login(db: Db, email: string, password: string) {
 }
 
 export async function verifyMfa(db: Db, challengeId: string, code: string) {
+  const key = attemptKey(challengeId);
+  if ((await attemptCount(db, "auth.mfa_failed", key)) >= MFA_ATTEMPT_LIMIT) {
+    if (/^[0-9a-f-]{36}$/i.test(challengeId)) {
+      await db.query(`UPDATE mfa_challenges SET used_at = now() WHERE id = $1 AND used_at IS NULL`, [challengeId]);
+    }
+    return { ok: false as const, error: "That verification has expired. Sign in again." };
+  }
   const rows = await db.query<{ account_id: string; mfa_secret: string; expires_at: string; used_at: string | null }>(
     `SELECT c.account_id, a.mfa_secret, c.expires_at::text, c.used_at::text
      FROM mfa_challenges c JOIN accounts a ON a.id = c.account_id
@@ -146,6 +182,7 @@ export async function verifyMfa(db: Db, challengeId: string, code: string) {
     return { ok: false as const, error: "That verification has expired. Sign in again." };
   }
   if (!challenge.mfa_secret || !totpMatches(challenge.mfa_secret, code)) {
+    await recordAttempt(db, "auth.mfa_failed", key);
     return { ok: false as const, error: "That verification code was not accepted." };
   }
   await db.query(`UPDATE mfa_challenges SET used_at = now() WHERE id = $1 AND used_at IS NULL`, [challengeId]);
@@ -288,6 +325,35 @@ export async function accessRecord(db: Db, accountId: string | null, type: strin
   }
 
   return { ok: false as const, status: 404 as const, error: "That record was not found." };
+}
+
+export async function listOccupiers(db: Db, accountId: string) {
+  const actor = await loadActor(db, accountId);
+  if (!actor || actor.status !== "active") return [];
+  const live = actor.grants.filter((grant) => !grant.revoked);
+  const admin = live.some((grant) => grant.role === "administrator");
+  const propertyIds = [
+    ...new Set(
+      live.filter((grant) => grant.role === "property_manager" && grant.scopeId).map((grant) => grant.scopeId as string),
+    ),
+  ];
+  if (!admin && propertyIds.length === 0) return [];
+  const rows = await withAccount(db, accountId, (tx) =>
+    tx.query<{ id: string; display_name: string; address_line: string | null; current: boolean }>(
+      `SELECT DISTINCT ON (p.id)
+              p.id, p.display_name, pr.address_line,
+              (pl.departed_on IS NULL AND m.ended_on IS NULL) AS current
+       FROM parties p
+       JOIN placement_members m ON m.party_id = p.id
+       JOIN placements pl ON pl.id = m.placement_id
+       JOIN properties pr ON pr.id = pl.property_id
+       WHERE p.organisation_role = 'occupier'
+         AND ($1::boolean OR pr.id = ANY($2::uuid[]))
+       ORDER BY p.id, (m.ended_on IS NULL) DESC, pl.departed_on DESC NULLS LAST`,
+      [admin, propertyIds],
+    ),
+  );
+  return rows.rows.sort((a, b) => a.display_name.localeCompare(b.display_name));
 }
 
 export async function propertiesFor(db: Db, accountId: string) {
