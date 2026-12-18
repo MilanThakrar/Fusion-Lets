@@ -4,6 +4,7 @@ import { randomUUID } from "node:crypto";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { mfaPath } from "@/lib/authz";
+import { absoluteUrl } from "@/lib/site";
 import { getDb } from "@/lib/db";
 import { currentActor } from "@/lib/session";
 import { closeRepair, destinationFor, login, reportRepair, requestPasswordReset, saveEnquiry, verifyMfa } from "@/lib/store";
@@ -50,12 +51,12 @@ export async function signIn(_prev: FormState, formData: FormData): Promise<Form
     if (!result.challengeId) return { ok: false, message: "Sign in again to get a new verification code." };
     const jar = await cookies();
     jar.set("fusion_mfa", result.challengeId, { ...sessionCookieOptions(), maxAge: 300 });
-    redirect(next);
+    redirect(absoluteUrl(next));
   }
   if (!result.token || !result.accountId) return { ok: false, message: "Those details were not recognised." };
   const jar = await cookies();
   jar.set(SESSION_COOKIE, result.token, sessionCookieOptions());
-  redirect(await destinationFor(db, result.accountId));
+  redirect(absoluteUrl(await destinationFor(db, result.accountId)));
 }
 
 export async function confirmMfa(_prev: FormState, formData: FormData): Promise<FormState> {
@@ -67,7 +68,7 @@ export async function confirmMfa(_prev: FormState, formData: FormData): Promise<
   if (!result.ok) return { ok: false, message: result.error };
   jar.set(SESSION_COOKIE, result.token, sessionCookieOptions());
   jar.delete("fusion_mfa");
-  redirect(await destinationFor(db, result.accountId));
+  redirect(absoluteUrl(await destinationFor(db, result.accountId)));
 }
 
 export async function sendRepair(_prev: FormState, formData: FormData): Promise<FormState> {
@@ -89,10 +90,10 @@ export async function sendRepair(_prev: FormState, formData: FormData): Promise<
 
 export async function closeRepairForm(formData: FormData) {
   const actor = await currentActor();
-  if (!actor) redirect("/admin");
+  if (!actor) redirect(absoluteUrl("/admin"));
   const repairId = String(formData.get("repairId") ?? "");
   await closeRepair(await getDb(), actor.accountId, repairId, String(formData.get("note") ?? "Closed."));
-  redirect(`/admin/repairs/${repairId}`);
+  redirect(absoluteUrl(`/admin/repairs/${repairId}`));
 }
 
 export async function requestReset(_prev: FormState, formData: FormData): Promise<FormState> {
@@ -106,7 +107,7 @@ export async function requestReset(_prev: FormState, formData: FormData): Promis
 export async function signOut(formData?: FormData) {
   void formData;
   await endSession();
-  redirect("/");
+  redirect(absoluteUrl("/"));
 }
 
 export async function newRequestId() {

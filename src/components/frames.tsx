@@ -4,6 +4,7 @@ import { Denied } from "@/components/states";
 import { getDb } from "@/lib/db";
 import { isStaff, landlordGroups, occupierGroups, staffGroups } from "@/lib/portal-nav";
 import { currentActor } from "@/lib/session";
+import { absoluteUrl } from "@/lib/site";
 
 async function nameOf(accountId: string): Promise<string> {
   const db = await getDb();
@@ -13,7 +14,7 @@ async function nameOf(accountId: string): Promise<string> {
 
 export async function LandlordFrame({ children }: { children: React.ReactNode }) {
   const actor = await currentActor();
-  if (!actor) redirect("/landlord/login");
+  if (!actor) redirect(absoluteUrl("/landlord/login"));
   if (!actor.grants.some((grant) => !grant.revoked && grant.role === "landlord")) return <Denied />;
   return (
     <PortalShell home="/landlord" section="Landlord portal" name={await nameOf(actor.accountId)} groups={landlordGroups}>
@@ -24,7 +25,7 @@ export async function LandlordFrame({ children }: { children: React.ReactNode })
 
 export async function OccupierFrame({ children }: { children: React.ReactNode }) {
   const actor = await currentActor();
-  if (!actor) redirect("/occupier/login");
+  if (!actor) redirect(absoluteUrl("/occupier/login"));
   if (!actor.grants.some((grant) => !grant.revoked && grant.role === "occupier")) return <Denied />;
   return (
     <PortalShell home="/occupier" section="Occupier portal" name={await nameOf(actor.accountId)} groups={occupierGroups}>
@@ -35,7 +36,7 @@ export async function OccupierFrame({ children }: { children: React.ReactNode })
 
 export async function StaffFrame({ children }: { children: React.ReactNode }) {
   const actor = await currentActor();
-  if (!actor) redirect("/admin");
+  if (!actor) redirect(absoluteUrl("/admin"));
   const roles = actor.grants.filter((grant) => !grant.revoked).map((grant) => grant.role);
   if (!isStaff(roles)) return <Denied />;
   return (
