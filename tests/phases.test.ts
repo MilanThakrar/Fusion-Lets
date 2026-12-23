@@ -203,7 +203,7 @@ test("staff sign-in uses a second factor and logout revokes the session", async 
   if (!denied.ok) assert.equal(denied.status, 401);
 });
 
-test("process start applies secrets once to pending passwords and empty staff authenticators", async () => {
+test("process start applies the current account password and leaves staff authenticators in place", async () => {
   const db = await fresh();
   const avery = await db.query<{ password_hash: string; mfa_secret: string | null }>(
     `SELECT password_hash, mfa_secret FROM accounts WHERE email = 'avery.cole@fusionlets.example'`,
@@ -216,15 +216,19 @@ test("process start applies secrets once to pending passwords and empty staff au
   assert.equal(landlord.rows[0].mfa_secret, null);
   const firstHash = avery.rows[0].password_hash;
   const firstSecret = avery.rows[0].mfa_secret;
-  process.env.FUSION_ACCOUNT_PASSWORD = randomBytes(18).toString("base64url");
+  const previousPassword = password;
+  const nextPassword = `${randomBytes(18).toString("base64url")}!`;
+  process.env.FUSION_ACCOUNT_PASSWORD = nextPassword;
   process.env.FUSION_MFA_SECRET = randomBase32();
   await seed(db);
   const again = await db.query<{ password_hash: string; mfa_secret: string | null }>(
     `SELECT password_hash, mfa_secret FROM accounts WHERE email = 'avery.cole@fusionlets.example'`,
   );
-  assert.equal(again.rows[0].password_hash, firstHash);
+  assert.notEqual(again.rows[0].password_hash, firstHash);
   assert.equal(again.rows[0].mfa_secret, firstSecret);
-  const signedIn = await login(db, "avery.cole@fusionlets.example", password);
+  const oldPassword = await login(db, "avery.cole@fusionlets.example", previousPassword);
+  assert.equal(oldPassword.ok, false);
+  const signedIn = await login(db, "avery.cole@fusionlets.example", nextPassword);
   assert.equal(signedIn.ok, true);
   if (signedIn.ok) assert.equal(signedIn.mfaRequired, true);
 });

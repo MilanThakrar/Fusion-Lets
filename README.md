@@ -16,7 +16,7 @@ The site listens on [http://127.0.0.1:43148](http://127.0.0.1:43148).
 
 ## Fictional accounts
 
-Sign-in passwords and the staff authenticator secret are not in this repository. They are applied only when the hosted environment sets `FUSION_ACCOUNT_PASSWORD` and `FUSION_MFA_SECRET`. Until those are set, these accounts exist but cannot sign in.
+Sign-in passwords and the staff authenticator secret are not in this repository. When the hosted environment sets `FUSION_ACCOUNT_PASSWORD`, every account receives that password on the next start. The staff authenticator secret is applied only to staff accounts that do not already have one. Until those values are set, these accounts exist but cannot sign in.
 
 | Person | Role | Email |
 | --- | --- | --- |

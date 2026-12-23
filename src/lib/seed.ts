@@ -15,7 +15,8 @@ export function ensureSeedFiles(): void {
 
 /**
  * Apply sign-in secrets from the environment. Nothing here is a password.
- * Accounts whose hash is still pending-env stay unable to sign in until FUSION_ACCOUNT_PASSWORD is set.
+ * When FUSION_ACCOUNT_PASSWORD is set, every account receives that password hash.
+ * Accounts stay unable to sign in until that password is set.
  * Staff accounts whose authenticator secret is still null stay unverified until FUSION_MFA_SECRET is set.
  */
 export async function applyAccountSecrets(db: Db): Promise<void> {
@@ -23,7 +24,7 @@ export async function applyAccountSecrets(db: Db): Promise<void> {
   const mfa = process.env.FUSION_MFA_SECRET?.trim() ?? "";
   if (password) {
     const hash = await hashPassword(password);
-    await db.query(`UPDATE accounts SET password_hash = $1, updated_at = now() WHERE password_hash = 'pending-env'`, [hash]);
+    await db.query(`UPDATE accounts SET password_hash = $1, updated_at = now()`, [hash]);
   }
   if (mfa) {
     await db.query(
