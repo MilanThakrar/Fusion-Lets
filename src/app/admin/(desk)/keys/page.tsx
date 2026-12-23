@@ -12,10 +12,11 @@ export default async function Page() {
       <h1>Keys</h1>
       <RecordTable
         caption="Key holdings"
-        columns={["Property", "Set", "Location", "Holder", "Updated"]}
+        columns={["Property", "Set", "Status", "Location", "Holder", "Updated"]}
         rows={rows.rows.map((row) => [
           { href: `/admin/properties/${row.property_id}`, label: row.address_line },
           row.label,
+          row.status.replace("_", " "),
           row.location,
           row.holder,
           formatUkDate(row.updated_on),

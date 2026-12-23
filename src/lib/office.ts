@@ -233,9 +233,9 @@ export async function diaryRows(actor: Actor) {
 }
 
 export async function keyRows(actor: Actor) {
-  return staffQuery<{ address_line: string; property_id: string; label: string; location: string; holder: string; updated_on: string }>(
+  return staffQuery<{ address_line: string; property_id: string; label: string; location: string; holder: string; status: string; updated_on: string }>(
     actor,
-    `SELECT p.address_line, p.id AS property_id, k.label, k.location, k.holder, k.updated_on::text
+    `SELECT p.address_line, p.id AS property_id, k.label, k.location, k.holder, k.status, k.updated_on::text
      FROM keys_held k JOIN properties p ON p.id = k.property_id
      ORDER BY p.address_line`,
   );
@@ -262,13 +262,47 @@ export async function complaintRows(actor: Actor) {
 }
 
 export async function workOrderRows(actor: Actor) {
-  return staffQuery<{ repair: string; title: string; status: string; visit_on: string | null; cost_pence: number | null; address_line: string; sla_due_on: string | null }>(
+  return staffQuery<{
+    repair: string;
+    title: string;
+    status: string;
+    visit_on: string | null;
+    cost_pence: number | null;
+    address_line: string;
+    sla_due_on: string | null;
+    responsibility: string | null;
+    priority: string;
+    approval_limit_pence: number;
+  }>(
     actor,
-    `SELECT r.reference AS repair, r.title, w.status, w.visit_on::text, w.cost_pence, p.address_line, r.sla_due_on::text
+    `SELECT r.reference AS repair, r.title, w.status, w.visit_on::text, w.cost_pence, p.address_line, r.sla_due_on::text,
+            r.responsibility, r.priority, r.approval_limit_pence
      FROM work_orders w
      JOIN repairs r ON r.id = w.repair_id
      JOIN properties p ON p.id = r.property_id
      ORDER BY w.created_at DESC`,
+  );
+}
+
+export async function rechargeRows(actor: Actor) {
+  return staffQuery<{ address_line: string; property_id: string; repair: string | null; amount_pence: number; reason: string; status: string; raised_on: string }>(
+    actor,
+    `SELECT p.address_line, p.id AS property_id, r.reference AS repair, c.amount_pence, c.reason, c.status, c.raised_on::text
+     FROM landlord_recharges c
+     JOIN properties p ON p.id = c.property_id
+     LEFT JOIN repairs r ON r.id = c.repair_id
+     ORDER BY c.raised_on DESC`,
+  );
+}
+
+export async function rentReviewRows(actor: Actor) {
+  return staffQuery<{ address_line: string; agreement_id: string; due_on: string; status: string; proposed_pence: number | null }>(
+    actor,
+    `SELECT p.address_line, a.id AS agreement_id, rv.due_on::text, rv.status, rv.proposed_pence
+     FROM rent_reviews rv
+     JOIN landlord_agreements a ON a.id = rv.agreement_id
+     JOIN properties p ON p.id = a.property_id
+     ORDER BY rv.due_on`,
   );
 }
 

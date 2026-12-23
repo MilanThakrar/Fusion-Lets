@@ -59,6 +59,20 @@ test("a landlord cannot read office CRM tables", async () => {
   assert.equal(forms.rows.length, 0);
 });
 
+test("staff can read rent reviews, key status and landlord recharges", async () => {
+  const db = await fresh();
+  const reviews = await withAccount(db, id.avery, (tx) => tx.query<{ status: string }>(`SELECT status FROM rent_reviews`));
+  const keys = await withAccount(db, id.avery, (tx) => tx.query<{ status: string }>(`SELECT status FROM keys_held`));
+  const recharges = await withAccount(db, id.avery, (tx) =>
+    tx.query<{ amount_pence: number }>(`SELECT amount_pence FROM landlord_recharges`),
+  );
+  const hidden = await withAccount(db, id.accAmira, (tx) => tx.query(`SELECT id FROM landlord_recharges`));
+  assert.ok(reviews.rows.some((row) => row.status === "pending"));
+  assert.ok(keys.rows.some((row) => row.status === "checked_out"));
+  assert.equal(Number(recharges.rows[0]?.amount_pence), 62000);
+  assert.equal(hidden.rows.length, 0);
+});
+
 test("staff can read availability and a held reservation cannot be duplicated", async () => {
   const db = await fresh();
   const available = await withAccount(db, id.avery, (tx) =>
