@@ -10,7 +10,6 @@ import { illustrativeIncome } from "../src/lib/income";
 import { id } from "../src/lib/ids";
 import { migrate } from "../src/lib/migrate";
 import { referralSchemesAreDistinct } from "../src/lib/referrals";
-import { totp } from "../src/lib/totp";
 import { ensureSeedFiles, seed } from "../src/lib/seed";
 import {
   acceptCertificate,
@@ -41,7 +40,6 @@ import {
   saveUpload,
   searchParties,
   tryRewriteIssuedInvoice,
-  verifyMfa,
   visibleRepairEvents,
   workQueue,
 } from "../src/lib/store";
@@ -185,19 +183,14 @@ test("council enquiries reject household case details", async () => {
   assert.equal(result.ok, false);
 });
 
-test("staff sign-in uses a second factor and logout revokes the session", async () => {
+test("staff sign-in opens a session from the password and logout revokes it", async () => {
   const db = await fresh();
   const started = await login(db, "maya.patel@fusionlets.example", password);
   assert.equal(started.ok, true);
-  if (!started.ok || !started.mfaRequired || !started.challengeId) return assert.fail("MFA was not required");
-  const bad = await verifyMfa(db, started.challengeId, "000000");
-  assert.equal(bad.ok, false);
-  const good = await verifyMfa(db, started.challengeId, totp(mfaSecret));
-  assert.equal(good.ok, true);
-  if (!good.ok) return;
-  assert.equal(await readSession(db, good.token), id.maya);
-  await logout(db, good.token);
-  assert.equal(await readSession(db, good.token), null);
+  if (!started.ok || started.mfaRequired || !started.token) return assert.fail("Staff sign-in still asked for a verification code");
+  assert.equal(await readSession(db, started.token), id.maya);
+  await logout(db, started.token);
+  assert.equal(await readSession(db, started.token), null);
   const denied = await accessRecord(db, null, "property", id.cedar);
   assert.equal(denied.ok, false);
   if (!denied.ok) assert.equal(denied.status, 401);
@@ -230,7 +223,7 @@ test("process start applies the current account password and leaves staff authen
   assert.equal(oldPassword.ok, false);
   const signedIn = await login(db, "avery.cole@fusionlets.example", nextPassword);
   assert.equal(signedIn.ok, true);
-  if (signedIn.ok) assert.equal(signedIn.mfaRequired, true);
+  if (signedIn.ok) assert.equal(signedIn.mfaRequired, false);
 });
 
 test("seed files still write when the preferred folder is not writable", () => {

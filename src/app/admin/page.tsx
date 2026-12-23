@@ -11,19 +11,18 @@ import { destinationFor } from "@/lib/store";
 
 export const metadata: Metadata = { title: "Staff sign in", robots: { index: false, follow: false } };
 
-export default async function Page({ searchParams }: { searchParams: Promise<{ mfa?: string }> }) {
+export default async function Page() {
   const actor = await currentActor();
   if (actor) redirect(absoluteUrl(await destinationFor(await getDb(), actor.accountId)));
-  const params = await searchParams;
   return (
     <main className="login" id="main">
       <div className="loginbox">
         <Brand href="/" />
         <p className="eyebrow">Private staff access</p>
         <h1>Staff sign in</h1>
-        <p>Use your work account and complete verification to open your team workspace.</p>
-        <LoginForm portal="staff" mfa={params.mfa === "1"} />
-        {params.mfa === "1" ? null : <ResetForm />}
+        <p>Use your work account to open your team workspace.</p>
+        <LoginForm portal="staff" />
+        <ResetForm />
         <p>Authorised staff only. Resets stay in the staging inbox.</p>
       </div>
       <Photo name="block" />

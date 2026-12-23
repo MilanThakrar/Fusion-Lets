@@ -145,13 +145,14 @@ export async function login(db: Db, email: string, password: string) {
     password_hash: string;
     mfa_enabled: boolean;
     status: string;
-  }>(`SELECT id, password_hash, mfa_enabled, status FROM accounts WHERE lower(email) = lower($1)`, [email]);
+    kind: string;
+  }>(`SELECT id, password_hash, mfa_enabled, status, kind FROM accounts WHERE lower(email) = lower($1)`, [email]);
   const account = rows.rows[0];
   if (!account || account.status !== "active" || !(await verifyPassword(password, account.password_hash))) {
     await recordAttempt(db, "auth.login_failed", key);
     return { ok: false as const, error: "Those details were not recognised." };
   }
-  if (account.mfa_enabled) {
+  if (account.mfa_enabled && account.kind !== "staff") {
     const challengeId = randomUUID();
     await db.query(
       `INSERT INTO mfa_challenges (id, account_id, expires_at) VALUES ($1, $2, now() + interval '5 minutes')`,
