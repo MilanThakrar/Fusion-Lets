@@ -16,7 +16,7 @@ export default async function Page() {
   return (
     <>
       <h1>Renewals</h1>
-      <p>Agreements finishing within 90 days of 17 December 2026.</p>
+      <p>Agreements finishing within 90 days of 17 December 2026. A reminder is raised 30 days before the contract expires.</p>
       <RecordTable
         caption="Coming to an end"
         columns={["Property", "Landlord", "Finish", "Days"]}

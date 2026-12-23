@@ -228,6 +228,11 @@ th { font-size: 13px; color: var(--muted); background: #f3f6ef; }
 .tag.urgent, .tag.overdue { background: #f8d7d2; color: #6d221c; }
 .tag.review, .tag.soon, .tag.open { background: #f6e7c4; }
 .tag.paid { background: #e5f2df; }
+.tag.green { background: #e5f2df; }
+.tag.amber { background: #f6e7c4; }
+.tag.red { background: #f8d7d2; color: #6d221c; }
+.desk form.card { margin: 16px 0; }
+.desk .pair form.card { margin: 0; }
 .metric { background: white; border: 1px solid var(--line); border-radius: 8px; padding: 16px; }
 .metric.feature { background: var(--green); color: white; }
 .sitefoot { background: var(--green-deep); color: #e7f0ea; padding: 36px 0 18px; }

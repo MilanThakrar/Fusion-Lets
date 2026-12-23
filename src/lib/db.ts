@@ -50,7 +50,7 @@ export function getDb(): Promise<Db> {
     cache.dbPool ??= new pg.Pool({ connectionString: databaseUrl, max: 5 });
     if (!cache.dbLocal) {
       const db = postgresDb(cache.dbPool);
-      const pending = seed(db).then(() => db);
+      const pending = migrateHosted(db).then(() => seed(db)).then(() => db);
       cache.dbLocal = pending;
       pending.catch(() => {
         if (cache.dbLocal === pending) cache.dbLocal = undefined;
@@ -70,6 +70,20 @@ export function getDb(): Promise<Db> {
     throw error;
   });
   return cache.dbLocal;
+}
+
+async function migrateHosted(db: Db): Promise<void> {
+  await db.exec("create table if not exists schema_migrations (name text primary key, applied_at timestamptz not null default now())");
+  const done = new Set((await db.query<{ name: string }>("select name from schema_migrations")).rows.map((row) => row.name));
+  const directory = path.join(process.cwd(), "migrations");
+  const files = (await readdir(directory).catch(() => [])).filter((file) => file.endsWith(".sql")).sort();
+  for (const file of files.filter((name) => !done.has(name))) {
+    const migration = await readFile(path.join(directory, file), "utf8");
+    await db.transaction(async (tx) => {
+      await tx.exec(migration);
+      await tx.query("insert into schema_migrations (name) values ($1)", [file]);
+    });
+  }
 }
 
 async function startLocal(): Promise<Db> {

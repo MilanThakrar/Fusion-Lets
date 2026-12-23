@@ -24,12 +24,23 @@ export default async function Page() {
       <h1>Landlords</h1>
       <RecordTable
         caption="Landlords"
-        columns={["Name", "Email", "Properties"]}
-        rows={landlords.map((row) => [
-          { href: `/admin/landlords/${row.id}`, label: row.display_name },
-          row.email ?? "—",
-          String(counts.get(row.id) ?? 0),
-        ])}
+        columns={["Name", "Email", "Properties", "Grade"]}
+        rows={await Promise.all(
+          landlords.map(async (row) => {
+            const grade = await getDb().then((db) =>
+              db.query<{ grade: string }>(
+                `SELECT grade FROM landlord_grades WHERE party_id = $1 ORDER BY graded_on DESC LIMIT 1`,
+                [row.id],
+              ),
+            );
+            return [
+              { href: `/admin/landlords/${row.id}`, label: row.display_name },
+              row.email ?? "—",
+              String(counts.get(row.id) ?? 0),
+              grade.rows[0]?.grade ?? "—",
+            ];
+          }),
+        )}
       />
     </>
   );

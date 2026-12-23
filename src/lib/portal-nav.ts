@@ -28,6 +28,7 @@ export const staffGroups = [
     label: "Portfolio",
     links: [
       ["/admin/overview", "Overview"],
+      ["/admin/search", "Search"],
       ["/admin/properties", "Properties"],
       ["/admin/landlords", "Landlords"],
       ["/admin/occupiers", "Occupiers"],
@@ -37,12 +38,29 @@ export const staffGroups = [
     ] as [string, string][],
   },
   {
+    label: "Allocations",
+    links: [
+      ["/admin/availability", "Availability"],
+      ["/admin/allocations", "Allocations"],
+      ["/admin/booking-forms", "Booking forms"],
+      ["/admin/councils", "Councils"],
+      ["/admin/move-outs", "Move-outs"],
+    ] as [string, string][],
+  },
+  {
     label: "Property management",
     links: [
       ["/admin/work", "Work queue"],
+      ["/admin/diary", "Diary"],
       ["/admin/compliance", "Compliance"],
       ["/admin/renewals", "Renewals"],
       ["/admin/repairs", "Repairs"],
+      ["/admin/work-orders", "Work orders"],
+      ["/admin/voids", "Voids"],
+      ["/admin/utilities", "Utilities"],
+      ["/admin/keys", "Keys"],
+      ["/admin/handbacks", "Handbacks"],
+      ["/admin/complaints", "Complaints"],
     ] as [string, string][],
   },
   {
