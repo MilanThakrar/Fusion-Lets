@@ -20,7 +20,7 @@ Sign-in passwords and the staff authenticator secret are not in this repository.
 
 | Person | Role | Email |
 | --- | --- | --- |
-| Avery Cole | Administrator | avery.cole@fusionlets.example |
+| Avery Cole | Administrator | milan@fusionlets.co.uk |
 | Maya Patel | Property manager, Cedar and Elm | maya.patel@fusionlets.example |
 | Theo Marsh | Property manager, Willow and Maple | theo.marsh@fusionlets.example |
 | Priya Nair | Compliance | priya.nair@fusionlets.example |

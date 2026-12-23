@@ -57,7 +57,7 @@ export const id = {
 } as const;
 
 export const personas = [
-  { email: "avery.cole@fusionlets.example", name: "Avery Cole", role: "administrator" },
+  { email: "milan@fusionlets.co.uk", name: "Avery Cole", role: "administrator" },
   { email: "maya.patel@fusionlets.example", name: "Maya Patel", role: "property manager" },
   { email: "theo.marsh@fusionlets.example", name: "Theo Marsh", role: "property manager" },
   { email: "priya.nair@fusionlets.example", name: "Priya Nair", role: "compliance" },

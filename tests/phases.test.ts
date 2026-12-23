@@ -185,6 +185,12 @@ test("council enquiries reject household case details", async () => {
 
 test("staff sign-in opens a session from the password and logout revokes it", async () => {
   const db = await fresh();
+  const admin = await login(db, "milan@fusionlets.co.uk", password);
+  assert.equal(admin.ok, true);
+  if (!admin.ok || admin.mfaRequired || !admin.token) return assert.fail("Administrator sign-in still asked for a verification code");
+  assert.equal(await readSession(db, admin.token), id.avery);
+  const previous = await login(db, "avery.cole@fusionlets.example", password);
+  assert.equal(previous.ok, false);
   const started = await login(db, "maya.patel@fusionlets.example", password);
   assert.equal(started.ok, true);
   if (!started.ok || started.mfaRequired || !started.token) return assert.fail("Staff sign-in still asked for a verification code");
@@ -199,7 +205,7 @@ test("staff sign-in opens a session from the password and logout revokes it", as
 test("process start applies the current account password and leaves staff authenticators in place", async () => {
   const db = await fresh();
   const avery = await db.query<{ password_hash: string; mfa_secret: string | null }>(
-    `SELECT password_hash, mfa_secret FROM accounts WHERE email = 'avery.cole@fusionlets.example'`,
+    `SELECT password_hash, mfa_secret FROM accounts WHERE email = 'milan@fusionlets.co.uk'`,
   );
   assert.notEqual(avery.rows[0].password_hash, "pending-env");
   assert.ok(avery.rows[0].mfa_secret);
@@ -215,13 +221,13 @@ test("process start applies the current account password and leaves staff authen
   process.env.FUSION_MFA_SECRET = randomBase32();
   await seed(db);
   const again = await db.query<{ password_hash: string; mfa_secret: string | null }>(
-    `SELECT password_hash, mfa_secret FROM accounts WHERE email = 'avery.cole@fusionlets.example'`,
+    `SELECT password_hash, mfa_secret FROM accounts WHERE email = 'milan@fusionlets.co.uk'`,
   );
   assert.notEqual(again.rows[0].password_hash, firstHash);
   assert.equal(again.rows[0].mfa_secret, firstSecret);
-  const oldPassword = await login(db, "avery.cole@fusionlets.example", previousPassword);
+  const oldPassword = await login(db, "milan@fusionlets.co.uk", previousPassword);
   assert.equal(oldPassword.ok, false);
-  const signedIn = await login(db, "avery.cole@fusionlets.example", nextPassword);
+  const signedIn = await login(db, "milan@fusionlets.co.uk", nextPassword);
   assert.equal(signedIn.ok, true);
   if (signedIn.ok) assert.equal(signedIn.mfaRequired, false);
 });

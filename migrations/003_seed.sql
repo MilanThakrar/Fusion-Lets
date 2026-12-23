@@ -24,7 +24,7 @@ INSERT INTO contact_methods (id, party_id, method, value) VALUES
   (gen_random_uuid(), '11111111-1111-4111-8111-111111111108', 'email', 'sam.former@fusionlets.example');
 
 INSERT INTO accounts (id, party_id, email, password_hash, display_name, kind, mfa_secret, mfa_enabled) VALUES
-  ('33333333-3333-4333-8333-333333333301', NULL, 'avery.cole@fusionlets.example', 'pending-env', 'Avery Cole', 'staff', NULL, true),
+  ('33333333-3333-4333-8333-333333333301', NULL, 'milan@fusionlets.co.uk', 'pending-env', 'Avery Cole', 'staff', NULL, true),
   ('33333333-3333-4333-8333-333333333302', NULL, 'maya.patel@fusionlets.example', 'pending-env', 'Maya Patel', 'staff', NULL, true),
   ('33333333-3333-4333-8333-333333333303', NULL, 'theo.marsh@fusionlets.example', 'pending-env', 'Theo Marsh', 'staff', NULL, true),
   ('33333333-3333-4333-8333-333333333304', NULL, 'priya.nair@fusionlets.example', 'pending-env', 'Priya Nair', 'staff', NULL, true),
